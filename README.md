@@ -68,7 +68,7 @@ Le gain à forte concurrence reste limité. Entre `C = 4` et `C = 64`, la varian
 
 ## 4. Validité
 
-J’ai vérifié le chemin demandé en publiant un message, puis en contrôlant que `GET /api/timeline` le renvoyait avec un statut HTTP 200, un identifiant `X-Instance` et un temps `Server-Timing`. Dans les essais de la partie 2, les identifiants montrent bien une, deux ou quatre instances ayant répondu selon la version testée.
+J’ai vérifié le chemin demandé en publiant un message, puis en contrôlant que `GET /api/timeline` le renvoyait avec un statut HTTP 200, un identifiant `X-Instance` et un temps `Server-Timing`. J’ai compté les instances qui ont répondu à partir de l’en-tête `X-Instance`. J’en ai observé une pour chacun des 26 essais de la partie 1. Dans la partie 2, j’ai observé une instance pour chacun des sept essais sur `fixed1`, deux sur `fixed2` et quatre sur `fixed4`. Après la modification, une seule instance a répondu à chacun des sept essais de la partie 3. Le détail par essai se trouve dans `figures/controle_mesures.csv`.
 
 Les essais ont été lancés dans un ordre fixe, avec un seul passage par configuration. Le démarrage des instances et les variations du réseau peuvent donc influencer les résultats. À faible concurrence, l’écart médian entre le temps client et le temps serveur est souvent de 13 à 15 ms. Il inclut le réseau et les autres délais hors du chronométrage serveur. À forte concurrence, il peut aussi inclure de l’attente avant le traitement.
 
