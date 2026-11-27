@@ -6,7 +6,7 @@ import random
 import time
 
 app = Flask(__name__)
-app.secret_key = 'dev-key'  # À changer en prod
+app.secret_key = os.environ.get("FLASK_SECRET_KEY") or os.urandom(32)
 client = datastore.Client()
 
 # Templates HTML minimalistes
@@ -167,7 +167,7 @@ def admin_seed():
     """
     expected = os.environ.get('SEED_TOKEN')
     provided = request.headers.get('X-Seed-Token') or request.args.get('token') or request.form.get('token')
-    if expected and provided != expected:
+    if not expected or expected == 'change-me-seed-token' or provided != expected:
         return jsonify({'error': 'forbidden'}), 403
     def _int(name, default):
         try:
